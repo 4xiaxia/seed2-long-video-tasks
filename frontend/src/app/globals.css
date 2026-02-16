@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 239 84% 67%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 239 84% 67%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Custom Timeline Styles */
+.timeline-track {
+  @apply relative h-16 bg-slate-800 border-b border-slate-700;
+}
+
+.timeline-clip {
+  @apply absolute h-full bg-indigo-600 rounded border border-indigo-400 cursor-move;
+  @apply hover:bg-indigo-500 transition-colors;
+}
+
+.timeline-clip.selected {
+  @apply ring-2 ring-indigo-400 bg-indigo-500;
+}
+
+.timeline-playhead {
+  @apply absolute top-0 bottom-0 w-0.5 bg-red-500 pointer-events-none z-10;
+}
+
+/* Video Player Styles */
+.video-player-controls {
+  @apply absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4;
+  @apply opacity-0 hover:opacity-100 transition-opacity;
+}
+
+/* Upload Zone Styles */
+.upload-zone {
+  @apply border-2 border-dashed border-slate-600 rounded-lg p-8;
+  @apply hover:border-indigo-500 transition-colors cursor-pointer;
+}
+
+.upload-zone.drag-over {
+  @apply border-indigo-500 bg-indigo-500/10;
+}
+
+/* Loading Animation */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.shimmer {
+  animation: shimmer 2s infinite;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    transparent 100%
+  );
+  background-size: 1000px 100%;
+}
